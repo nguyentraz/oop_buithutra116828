@@ -1,121 +1,119 @@
 #include<iostream>
 #include<string>
 #include<iomanip>
-
 using namespace std;
-
-class SinhVien{
+class SinhVien {
 	private:
-		string Hoten;
-		int maSV;
-		string ngaySinh;
+		string HoTen;
+		int MaSV;
+		string NgaySinh;
 		string Lop;
-		double diem;
+		double Diem;
 	public:
 		SinhVien();
-		SinhVien(string Hoten, int maSV, string ngaySinh, string Lop, double diem);
-		string layHoten();
-		int layMasv();
-		string layNgaysinh();
-		string layLop();
-		double layDiem();
+		SinhVien(string HoTen, int MaSV, string NgaySinh, string Lop, double Diem);
+		string lay_HoTen();
+		int lay_MaSV();
+		string lay_NgaySinh();
+		string lay_Lop();
+		double lay_Diem();
 		void nhap();
-		void hienthi();
+		void hien_thi();
 };
 
-SinhVien::SinhVien(){
-	Hoten = "";
-	maSV = 0;
-	ngaySinh = "";
-	Lop = "";
+SinhVien::SinhVien() {
+	HoTen = " ";
+	MaSV = 0;
+	NgaySinh = " ";
+	Lop = " ";
 }
 
-SinhVien::SinhVien(string ht, int ma, string ngay, string lp, double d){
-	Hoten = ht;
-	maSV = ma;
-	ngaySinh = ngay;
-	Lop = lp;
-	diem = d;
+SinhVien::SinhVien(string ten, int ma, string ngay, string lop, double diem){
+	HoTen = ten;
+	MaSV = ma;
+	NgaySinh = ngay;
+	Lop = lop;
+	Diem = diem;
 }
 
-string SinhVien::layHoten(){
-	return Hoten;
+string SinhVien::lay_HoTen(){
+	return HoTen;
 }
 
-int SinhVien::layMasv(){
-	return maSV;
+int SinhVien::lay_MaSV(){
+	return MaSV;
 }
 
-string SinhVien::layNgaysinh(){
-	return ngaySinh;
+string SinhVien::lay_NgaySinh(){
+	return NgaySinh;
 }
 
-string SinhVien::layLop(){
+string SinhVien::lay_Lop(){
 	return Lop;
 }
 
-double SinhVien::layDiem(){
-	return diem;
+double SinhVien::lay_Diem() {
+	return Diem;
 }
 
-void SinhVien::nhap(){
-	cout<<"Nhap ho ten: "; cin.ignore(); getline(cin, Hoten);
-	cout<<"Nhap ma sinh vien"; cin>>maSV;
-	cout<<"Nhap ngay sinh: "; cin.ignore(); getline(cin, ngaySinh);
+void SinhVien::nhap() {
+	cout<<"Nhap ho ten: "; cin.ignore(); getline(cin, HoTen);
+	cout<<"Nhap ma sinh vien: "; cin>>MaSV;
+	cout<<"Nhap ngay sinh: "; cin.ignore(); getline(cin, NgaySinh);
 	cout<<"Nhap lop: "; getline(cin, Lop);
-	cout<<"Nhap diem: "; cin>>diem;
+	cout<<"Nhap diem: "; cin>>Diem;
 }
 
-void SinhVien::hienthi(){
-	cout<<"Ho ten: "<<Hoten<<endl;
-	cout<<"Ma sinh vien: "<<maSV<<endl;
-	cout<<"Ngay sinh: "<<ngaySinh<<endl;
+void SinhVien::hien_thi() {
+	cout<<"Ho ten: "<<HoTen<<endl;
+	cout<<"Ma sinh vien: "<<MaSV<<endl;
+	cout<<"Ngay sinh: "<<NgaySinh<<endl;
 	cout<<"Lop: "<<Lop<<endl;
-	cout<<"Diem: "<<diem<<endl;
+	cout<<"Diem: "<<Diem<<endl;
 }
 
-class HocPhan{
+class HocPhan {
 	private:
-		string tenHP;
-		string nhomHP;
-		int sotin;
+		string TenHP;
+		string NhomHP;
+		int SoTinChi;
 	public:
 		HocPhan();
-		HocPhan(string tenHP, string nhomHP, int soTin);
-		string layTenHP();
-		string layNhomHP();
-		int laysoTin();
-		void hienthi();	
+		HocPhan(string TenHP, string NhomHP, int SoTinChi);
+		string lay_TenHP();
+		string lay_NhomHP();
+		int lay_SoTinChi();
+		void hien_thi();	
 };
 
 HocPhan::HocPhan(){
-	tenHP = "";
-	nhomHP = "";
-	sotin = 0;
+	TenHP = " ";
+	NhomHP = " ";
+	SoTinChi = 0;
 }
 
-HocPhan::HocPhan(string ten, string nhom, int tin){
-	tenHP = ten;
-	nhomHP = nhom;
-	sotin = tin;
+HocPhan::HocPhan(string ten, string nhom, int so_tin){
+	TenHP = ten;
+	NhomHP = nhom;
+	SoTinChi = so_tin;
 }
 
-string HocPhan::layTenHP(){
-	return tenHP;
+string HocPhan::lay_TenHP(){
+	return TenHP;
 }
 
-string HocPhan::layNhomHP(){
-	return nhomHP;
+string HocPhan::lay_NhomHP(){
+	return NhomHP;
 }
 
-int HocPhan::laysoTin(){
-	return sotin;
+int HocPhan::lay_SoTinChi(){
+	return SoTinChi;
 }
 
-void HocPhan::hienthi(){
-	cout<<"Ten hoc phan: "<<tenHP<<endl;
-	cout<<"NHom hoc phan: "<<nhomHP<<endl;
-	cout<<"So tin chi: "<<sotin<<endl;
+void HocPhan::hien_thi(){
+	cout<<"Ten hoc phan: "<<TenHP<<endl;
+	cout<<"NHom hoc phan: "<<NhomHP<<endl;
+	cout<<"So tin chi: "<<SoTinChi<<endl;
 }
 
 class LichThi{
@@ -123,38 +121,38 @@ class LichThi{
 		HocPhan hp;
 		static int sbd;
 		SinhVien *sv;
-		int soLuong;
+		int SoLuong;
 	public:
 		LichThi();
-		LichThi(HocPhan hp, int soLuong, SinhVien *sv);
-		int laysoLuong();
-		void hienthi();
-		void runmenu();
+		LichThi(HocPhan hp, int SoLuong, SinhVien *sv);
+		int lay_SoLuong();
+		void hien_thi();
+		void Run_Menu();
 };
 
 int LichThi::sbd = 0;
 
 LichThi::LichThi(){
-	soLuong = 0;
+	SoLuong = 0;
 }
 
-LichThi::LichThi(HocPhan hp, int soLuong, SinhVien *sv){
-	soLuong = soLuong;
+LichThi::LichThi(HocPhan hp, int SoLuong, SinhVien *sv){
+	SoLuong = SoLuong;
 }
 
-int LichThi::laysoLuong(){
-	return soLuong;
+int LichThi::lay_SoLuong(){
+	return SoLuong;
 }
 
-void LichThi::hienthi(){
+void LichThi::hien_thi(){
 	cout<<"So bao danh: "<<sbd<<endl;
 }
 
-void LichThi::runmenu(){
+void LichThi::Run_Menu(){
 	int chon, kt;
 	do{
-		cout<<"1. Khoi tao lich thi"<<endl;
-		cout<<"2. Thoat"<<endl;
+		cout<<"1.Khoi tao lich thi"<<endl;
+		cout<<"2.Thoat"<<endl;
 		cout<<"Moi ban nhap lua chon: ";
 		cin>>chon;
 		
@@ -165,12 +163,12 @@ void LichThi::runmenu(){
 					int ma, sotin, sl;
 					double diem;
 					
-					cout<<"Moi ban nhap ten hoc phan: "; cin.ignore(); getline(cin, tenhp);
-					cout<<"Moi ban nhap nhom hoc phan: "; getline(cin, nhom);
-					cout<<"Moi ban nhap so tin chi: "; cin>>sotin;
+					cout<<"Nhap ten hoc phan: "; cin.ignore(); getline(cin, tenhp);
+					cout<<"Nhap nhom hoc phan: "; getline(cin, nhom);
+					cout<<"Nhap so tin chi: "; cin>>sotin;
 					HocPhan hp = HocPhan(tenhp,nhom, sotin);
 					
-					cout<<"Moi ban nhap so luong sinh vien: "; cin>>sl;
+					cout<<"Nhap so luong sinh vien: "; cin>>sl;
 					
 					SinhVien *sv = new SinhVien[sl];
 					for(int i = 0; i<sl; i++){
@@ -180,9 +178,9 @@ void LichThi::runmenu(){
 					}
 					
 					LichThi lt = LichThi(hp,sl,sv);
-					hp.hienthi();
-					sv->hienthi();
-					lt.hienthi();
+					hp.hien_thi();
+					sv->hien_thi();
+					lt.hien_thi();
 				}
 				break;
 			case 2:
@@ -191,13 +189,15 @@ void LichThi::runmenu(){
 					kt++;
 				}
 				break;
+			default:
+				cout<<"Nhap chuc nang khong hop le. Nhap lai!"<<endl;
+				break;
 		}
-	}
-	while(kt==0);
+	} while(kt==0);
 }
-
-int main(){
+int main()
+{
 	LichThi lt;
-	lt.runmenu();
+	lt.Run_Menu();
 	return 0;
 }
