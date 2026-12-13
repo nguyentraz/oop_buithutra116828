@@ -2,9 +2,7 @@
 #include <string>
 #include <iomanip>
 #include <cctype>
-
 using namespace std;
-
 string chuanhoaten(string loai) {
     string thuong = loai;
     for (size_t i = 0; i < thuong.size(); ++i)
@@ -46,7 +44,6 @@ public:
     }
     virtual ~phuong_tien() {}
 
-    // Doi tuong duoc quan ly qua con tro -> cam sao chep
     phuong_tien(const phuong_tien&) = delete;
     phuong_tien& operator=(const phuong_tien&) = delete;
 
@@ -136,12 +133,8 @@ public:
         ds_xe = new phuong_tien*[suc_chua];
         for (int i = 0; i < suc_chua; ++i) ds_xe[i] = nullptr;
     }
-
-    // Bai so huu bo nho dong -> cam sao chep (tranh double delete)
     bai_xe(const bai_xe&) = delete;
     bai_xe& operator=(const bai_xe&) = delete;
-
-    // delete tung xe qua con tro co so -> destructor ao goi dung lop con
     ~bai_xe() {
         for (int i = 0; i < so_xe; ++i) delete ds_xe[i];
         delete[] ds_xe;
@@ -252,11 +245,8 @@ public:
         ds_bai = new bai_xe*[suc_chua_bai];
         for (int i = 0; i < suc_chua_bai; ++i) ds_bai[i] = nullptr;
     }
-
     SystemInterface(const SystemInterface&) = delete;
     SystemInterface& operator=(const SystemInterface&) = delete;
-
-    // Don toan bo cay con tro da hinh
     ~SystemInterface() {
         for (int i = 0; i < so_bai; ++i) delete ds_bai[i];
         delete[] ds_bai;
@@ -281,7 +271,7 @@ void SystemInterface::runMenu() {
         cout << "Chon: ";
 
         int chon;
-        if (!doc_so(chon)) chon = 9;  // het du lieu nhap -> thoat an toan
+        if (!doc_so(chon)) chon = 9;  
 
         switch (chon) {
         case 1: {
@@ -328,8 +318,6 @@ void SystemInterface::runMenu() {
                 cout << "Gio vao hoac thoi luong khong hop le (phai ket thuc trong ngay)!\n";
                 break;
             }
-
-            // Nhap thuoc tinh rieng truoc khi new de khong ro ri bo nho khi nhap sai
             phuong_tien* v = nullptr;
             if (kieu == 1) {
                 int cho;
@@ -352,7 +340,7 @@ void SystemInterface::runMenu() {
                 if (!ds_bai[i]->day()) ok = ds_bai[i]->them(v);
             if (ok) cout << "Da them xe " << ma << " | Phi: $" << fixed << setprecision(2) << v->tinh_phi() << "\n";
             else {
-                delete v;  // khong xep duoc -> tu giai phong
+                delete v;  
                 cout << "Tat ca bai da day.\n";
             }
             break;
@@ -443,7 +431,6 @@ void SystemInterface::runMenu() {
         }
     }
 }
-
 int main() {
     SystemInterface sys;
     sys.runMenu();
